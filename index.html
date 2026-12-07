@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daki Family Care Hospital & Diagnostics — Kaduna</title>
+  <meta name="description" content="Family Specialist Hospital & Maternity (High Cost, Kaduna) and Daki Medical & Diagnostic Centers (Manchok & Samaru Kataf). Find your nearest branch, get directions, book an appointment, or reach 24/7 emergency care.">
+
+  <!-- Leaflet interactive map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Apple Liquid Glass tokens & styles -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+
+  <!-- Breathing Brand Intro Splash -->
+  <div class="brand-splash" id="brand-splash" aria-label="Family Care Specialist Hospital & Maternity">
+    <div class="splash-core">
+      <div class="splash-logo-wrap">
+        <div class="splash-ring" aria-hidden="true"></div>
+        <div class="splash-ring splash-ring--2" aria-hidden="true"></div>
+        <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity" class="splash-logo-img">
+      </div>
+      <div class="splash-tagline">…Restoring Family Health</div>
+      <div class="splash-bar" aria-hidden="true"><div class="splash-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- 1. Sticky Liquid Glass Navigation -->
+  <header class="nav glass-nav" id="site-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Family Care Specialist Hospital & Maternity Home">
+        <span class="brand-mark">
+          <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo">
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Family Care</span>
+          <span class="brand-loc">Specialist Hospital &amp; Maternity</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link" href="#care">Care &amp; Facilities</a>
+        <a class="nav-link" href="#directions">Locations &amp; Map</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#booking">Book Visit</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn-subtle btn-sm hide-sm">Book Visit</a>
+        <button type="button" class="btn btn-emergency btn-sm" data-open-emergency aria-haspopup="dialog">
+          <span class="live-dot live-dot--red" style="background:#fff; width:6px; height:6px; animation:none;"></span>
+          Emergency
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. Full-Bleed Visual Background Hero -->
+    <section class="hero hero--bg">
+      <div class="hero-bg-media" aria-hidden="true">
+        <img src="assets/hero-hospital.jpg" alt="">
+        <div class="hero-bg-scrim"></div>
+      </div>
+
+      <div class="wrap-grid hero-inner">
+        <div class="hero-copy">
+          <div class="hero-brand-emblem">
+            <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo">
+          </div>
+          <div class="eyebrow hero-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>…RESTORING FAMILY HEALTH · 3 KADUNA LOCATIONS</span>
+          </div>
+
+          <h1 class="hero-title">Family specialist care and diagnostics, closer to you.</h1>
+
+          <p class="hero-sub">
+            Modern maternity, specialist consultations, 24/7 emergency medicine, and accredited diagnostics across Narayi High Cost Kaduna, Manchok, and Samaru Kataf.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary">Book an Appointment →</a>
+            <a href="#directions" class="btn btn-secondary">Find Nearest Branch</a>
+            <button type="button" class="btn btn-emergency" data-open-emergency>
+              24/7 Emergency Desk
+            </button>
+          </div>
+        </div>
+
+        <!-- Floating Liquid Glass 3-Branch Strip anchored at bottom of hero -->
+        <div class="hero-glass-bar hero-glass-bar--static" aria-label="Jump to branch">
+          <button type="button" class="hero-glass-item" data-jump-branch="highcost">
+            <span class="hero-glass-kicker">01 · Open 24/7</span>
+            <span class="hero-glass-title">Narayi High Cost, Kaduna</span>
+            <span class="hero-glass-sub">Specialist Hospital &amp; Maternity</span>
+          </button>
+          <button type="button" class="hero-glass-item" data-jump-branch="manchok">
+            <span class="hero-glass-kicker">02 · KADCHMA Accredited</span>
+            <span class="hero-glass-title">Manchok, Kaura LGA</span>
+            <span class="hero-glass-sub">Daki Medical &amp; Diagnostic Center</span>
+          </button>
+          <button type="button" class="hero-glass-item" data-jump-branch="samaru">
+            <span class="hero-glass-kicker">03 · Rapid Lab &amp; Scans</span>
+            <span class="hero-glass-title">Samaru Kataf, Zangon Kataf</span>
+            <span class="hero-glass-sub">Daki Medical &amp; Diagnostic Center</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b. Editorial Visual Showcase (Before Map & Booking) -->
+    <section class="section wrap-grid" id="care">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">CARE &amp; FACILITIES</div>
+          <h2 class="section-title">Built around every stage of family health</h2>
+          <p class="section-sub">From safe deliveries in Narayi High Cost to same-day pathology and ultrasound scans in Southern Kaduna.</p>
+        </div>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img src="assets/maternity-care.jpg" alt="Obstetrician reviewing an antenatal ultrasound with an expectant mother">
+          </div>
+          <div class="showcase-body">
+            <span class="eyebrow">HIGH COST · KADUNA</span>
+            <h3>Maternity, antenatal &amp; specialist hospital care</h3>
+            <p>
+              Dedicated obstetricians, modern delivery suites, safe caesarean capability, and 24/7 inpatient emergency wards at No. 54 Boumediene Road, Narayi High Cost.
+            </p>
+            <button type="button" class="showcase-link" data-jump-branch="highcost">
+              View High Cost branch &amp; directions →
+            </button>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <div class="showcase-media">
+            <img src="assets/diagnostics-lab.jpg" alt="Medical laboratory scientist operating modern diagnostic equipment">
+          </div>
+          <div class="showcase-body">
+            <span class="eyebrow">MANCHOK &amp; SAMARU KATAF</span>
+            <h3>Precision diagnostics right in your community</h3>
+            <p>
+              Comprehensive blood chemistry, microbiology, digital obstetric ultrasound, ECG, and KADCHMA-accredited primary care — without travelling hours to central Kaduna.
+            </p>
+            <button type="button" class="showcase-link" data-jump-branch="manchok">
+              Explore Manchok &amp; Samaru Kataf centers →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <div class="metrics-strip tnum" aria-label="Network highlights">
+        <div class="metric-cell">
+          <span class="metric-num">3</span>
+          <span class="metric-label">Integrated branches across Kaduna State</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">24/7</span>
+          <span class="metric-label">Emergency, trauma &amp; maternity coverage</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-num">6+</span>
+          <span class="metric-label">Accredited HMOs including KADCHMA &amp; Hygeia</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Map & Directions Section -->
+    <section class="section wrap-grid" id="directions">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">LOCATIONS &amp; DIRECTIONS</div>
+          <h2 class="section-title">Choose the branch nearest to you</h2>
+        </div>
+        <button type="button" class="btn btn-subtle btn-sm" id="map-overview-btn">
+          View All 3 Locations
+        </button>
+      </div>
+
+      <!-- Unified Location Switcher + Accurate Nearest Finder -->
+      <div class="locator-panel" style="margin-top:0; margin-bottom:16px;" aria-label="Choose your nearest branch">
+        <div class="locator-top">
+          <div class="seg" id="branch-seg" role="tablist" aria-label="Hospital Locations">
+            <button type="button" role="tab" data-branch="highcost" class="active--black" aria-selected="true">
+              1. High Cost · Kaduna
+            </button>
+            <button type="button" role="tab" data-branch="manchok" aria-selected="false">
+              2. Manchok
+            </button>
+            <button type="button" role="tab" data-branch="samaru" aria-selected="false">
+              3. Samaru Kataf
+            </button>
+          </div>
+
+          <div class="locator-tools">
+            <button type="button" class="btn btn-subtle btn-sm" id="locate-me-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+              </svg>
+              Use GPS Location
+            </button>
+
+            <select id="area-quick-select" class="area-select" aria-label="Or choose your area in Kaduna">
+              <option value="">Or select your area…</option>
+              <option value="narayi">Narayi / Barnawa / High Cost</option>
+              <option value="kaduna-central">Kaduna Central / Ungwan Rimi</option>
+              <option value="sabon-tasha">Sabon Tasha / Chikun</option>
+              <option value="manchok">Manchok / Kaura / Kagoro</option>
+              <option value="kafanchan">Kafanchan / Jema'a</option>
+              <option value="samaru-kataf">Samaru Kataf / Zonkwa / Zangon Kataf</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="area-pills" id="area-pills" aria-label="Quick select your Kaduna neighborhood">
+          <span class="area-pills-label">I'm near:</span>
+          <button type="button" class="area-pill" data-area="narayi">Narayi / High Cost</button>
+          <button type="button" class="area-pill" data-area="kaduna-central">Kaduna Central</button>
+          <button type="button" class="area-pill" data-area="sabon-tasha">Sabon Tasha</button>
+          <button type="button" class="area-pill" data-area="manchok">Manchok / Kaura</button>
+          <button type="button" class="area-pill" data-area="samaru-kataf">Samaru Kataf / Zonkwa</button>
+        </div>
+
+        <div class="locator-status" id="locator-status" aria-live="polite">
+          <span>Selected: <strong>Family Specialist Hospital &amp; Maternity (High Cost, Kaduna)</strong> — Open 24 Hours · 7 Days</span>
+          <span class="tnum" id="nearest-distance-badge">Tap your neighborhood above or use GPS</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="map-split">
+          <div class="map-pane">
+            <div class="map-overlay-chip" id="map-active-chip">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>High Cost · Kaduna</span>
+            </div>
+            <div id="hospital-map" role="region" aria-label="Interactive map of Daki Family Care locations in Kaduna State"></div>
+          </div>
+
+          <div class="branch-detail" id="branch-detail-panel">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+                <span class="tag tag--live" id="detail-status-tag">Open 24/7</span>
+                <span class="tag tag--accent" id="detail-type-tag">Specialist Hospital &amp; Maternity</span>
+              </div>
+
+              <h3 id="detail-name">Family Specialist Hospital &amp; Maternity</h3>
+              <p id="detail-tagline" style="margin-top:6px; font-size:14px; color:var(--text-2); line-height:1.55;">
+                Full-service specialist hospital offering 24/7 maternity, antenatal care, surgery, emergency medicine, and in-house diagnostics.
+              </p>
+
+              <div class="branch-meta-list">
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Address</span>
+                  <span class="branch-meta-val" id="detail-address">No. 54 Bourmediene Road (King Hassan Rd), Narayi High Cost, Kaduna</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Landmark</span>
+                  <span class="branch-meta-val" id="detail-landmark">Adjacent to Golden Orange Gate Hotel</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Hours</span>
+                  <span class="branch-meta-val tnum" id="detail-hours">Open 24 Hours · 7 Days</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Direct Line</span>
+                  <span class="branch-meta-val tnum" id="detail-phone">+234 803 256 3124</span>
+                </div>
+                <div class="branch-meta-item">
+                  <span class="branch-meta-label">Coordinates</span>
+                  <span class="branch-meta-val tnum" id="detail-coords">10.4710° N, 7.4507° E</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="branch-actions">
+              <a id="detail-gmaps" href="https://www.google.com/maps/dir/?api=1&destination=10.4710,7.4507" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Google Maps Directions →
+              </a>
+              <a id="detail-amaps" href="https://maps.apple.com/?daddr=10.4710,7.4507" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">
+                Apple Maps
+              </a>
+              <a id="detail-call" href="tel:+2348032563124" class="btn btn-subtle btn-sm">
+                Call Branch
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified 3-Location Overview List (Hairline-separated panel) -->
+      <div class="panel" style="margin-top:16px;" id="all-branches-list" aria-label="All three locations">
+        <!-- Populated dynamically by app.js with live distances -->
+      </div>
+    </section>
+
+    <!-- 4. Clinical & Diagnostic Services (Unified Panel) -->
+    <section class="section wrap-grid" id="services">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">CLINICAL DEPARTMENTS</div>
+          <h2 class="section-title">Care tailored to each facility</h2>
+          <p class="section-sub">Filter services by branch or select any department to book directly.</p>
+        </div>
+
+        <div class="seg" id="service-filter-seg" role="tablist" aria-label="Filter services by location">
+          <button type="button" data-filter="all" class="active">All Locations</button>
+          <button type="button" data-filter="highcost">High Cost</button>
+          <button type="button" data-filter="manchok">Manchok</button>
+          <button type="button" data-filter="samaru">Samaru Kataf</button>
+        </div>
+      </div>
+
+      <div class="panel" id="services-list">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- 5. Interactive Appointment Booking Calendar -->
+    <section class="section wrap-grid" id="booking">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ONLINE SCHEDULING</div>
+          <h2 class="section-title">Book your visit</h2>
+          <p class="section-sub">Choose your nearest location, pick an available date and time, and receive an instant booking reference.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="booking-grid" id="booking-form-container">
+          <!-- Left column: Interactive Calendar + Time Slots -->
+          <div class="booking-col">
+            <div class="cal-header">
+              <span class="cal-month tnum" id="cal-month-label">December 2026</span>
+              <div class="cal-nav">
+                <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+
+            <div class="cal-days tnum" id="cal-days" role="grid" aria-label="Appointment date calendar">
+              <!-- Generated by app.js -->
+            </div>
+
+            <div class="slot-group">
+              <span class="field-label">Available Time Slots</span>
+              <div class="slots-grid tnum" id="time-slots">
+                <!-- Generated by app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Patient & Visit Details -->
+          <div class="booking-col">
+            <form id="booking-form" class="form-stack" novalidate>
+              <div>
+                <label class="field-label" for="book-branch">Facility Location</label>
+                <select id="book-branch" class="input" required>
+                  <option value="highcost">Family Specialist Hospital &amp; Maternity (High Cost, Kaduna)</option>
+                  <option value="manchok">Daki Medical &amp; Diagnostic Center (Manchok)</option>
+                  <option value="samaru">Daki Medical &amp; Diagnostic Center (Samaru Kataf)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="book-service">Department / Service</label>
+                <select id="book-service" class="input" required>
+                  <!-- Synced with branch -->
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="book-name">Patient Full Name</label>
+                <input id="book-name" type="text" class="input" placeholder="e.g. Amina Danjuma" autocomplete="name" required>
+                <div class="field-error" id="err-name" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <label class="field-label" for="book-phone">Phone Number (Nigeria)</label>
+                <input id="book-phone" type="tel" class="input tnum" placeholder="e.g. 0803 000 0000" autocomplete="tel" required>
+                <div class="field-error" id="err-phone" aria-live="polite"></div>
+              </div>
+
+              <div>
+                <label class="field-label" for="book-hmo">Payment / HMO Plan</label>
+                <select id="book-hmo" class="input">
+                  <option value="Self-Pay">Self-Pay (Out-of-Pocket)</option>
+                  <option value="KADCHMA">KADCHMA (Kaduna State Contributory Health)</option>
+                  <option value="Hygeia HMO">Hygeia HMO</option>
+                  <option value="Reliance HMO">Reliance HMO</option>
+                  <option value="Bastion HMO">Bastion HMO</option>
+                  <option value="Zenor Healthcare">Zenor Healthcare</option>
+                  <option value="Ashmed Integrated Services">Ashmed Integrated Services</option>
+                </select>
+              </div>
+
+              <div class="booking-summary-bar tnum" id="booking-live-summary">
+                Select a date and time on the calendar to review your booking.
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                Confirm Appointment →
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Instant Confirmation State -->
+        <div class="booking-confirm" id="booking-confirm" aria-live="polite">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+            <span class="tag tag--live">Appointment Reserved</span>
+            <span class="confirm-ref tnum" id="confirm-ref">DK-2026-0000</span>
+          </div>
+          <h3 style="margin-top:14px; font-size:24px; font-weight:700; letter-spacing:-0.02em;">We're ready for your visit.</h3>
+          <p id="confirm-details" style="margin-top:8px; font-size:15px; color:var(--text-2); line-height:1.65;"></p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+            <button type="button" class="btn btn-primary btn-sm" id="download-ics-btn">Add to Calendar (.ics)</button>
+            <a href="#" class="btn btn-subtle btn-sm" id="confirm-directions-link" target="_blank" rel="noopener noreferrer">Get Directions</a>
+            <button type="button" class="btn btn-subtle btn-sm" id="book-another-btn">Modify or Book Another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HMO & Accreditation Strip -->
+    <section class="section wrap-grid" aria-label="Accredited Health Insurance Partners">
+      <div class="panel">
+        <div class="hmo-strip">
+          <span class="eyebrow" style="letter-spacing:0.1em;">ACCREDITED HMOs &amp; PLANS</span>
+          <div class="hmo-names">
+            <span>KADCHMA</span>
+            <span>Hygeia HMO</span>
+            <span>Reliance HMO</span>
+            <span>Bastion HMO</span>
+            <span>Zenor Healthcare</span>
+            <span>Ashmed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Colored Liquid-Glass CTA Banner -->
+    <section class="section wrap-grid">
+      <div class="cta-hero">
+        <div class="cta-orb-1" aria-hidden="true"></div>
+        <div class="cta-orb-2" aria-hidden="true"></div>
+        <div class="cta-content">
+          <h2>Need urgent medical attention right now?</h2>
+          <p>
+            Our High Cost Specialist Hospital &amp; Maternity emergency desk is staffed 24 hours a day. Call ahead so our triage and maternity team can prepare before you arrive.
+          </p>
+          <div class="cta-actions">
+            <a href="tel:+2348032563124" class="cta-btn-glass glass-chip tnum">
+              Call +234 803 256 3124
+            </a>
+            <button type="button" class="cta-btn-glass glass-chip" data-open-emergency>
+              Open Emergency Dispatch →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="wrap-grid footer-inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo" style="width:42px; height:42px; object-fit:contain; border-radius:10px; background:#fff; padding:2px; border:1px solid var(--hairline);">
+        <div>
+          <strong style="color:var(--accent);">Family Care Specialist Hospital &amp; Maternity · Daki Diagnostics</strong><br>
+          <span style="color:var(--brand-magenta); font-weight:600;">…Restoring Family Health</span> · Kaduna State, Nigeria
+        </div>
+      </div>
+      <div class="tnum">
+        High Cost · Manchok · Samaru Kataf · <a href="mailto:familicarespecialisthospital20@gmail.com" style="color:var(--accent-link);">familicarespecialisthospital20@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. Liquid Glass Emergency Dispatch Sheet -->
+  <div class="sheet-scrim" id="emergency-scrim" role="dialog" aria-modal="true" aria-labelledby="emergency-title" aria-hidden="true">
+    <div class="sheet" id="emergency-sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="eyebrow" style="color:#c71f16;">
+            <span class="live-dot live-dot--red" aria-hidden="true"></span>
+            24/7 EMERGENCY TRIAGE
+          </div>
+          <h2 id="emergency-title" style="margin-top:6px; font-size:22px; font-weight:700; letter-spacing:-0.02em;">
+            Immediate Medical Response
+          </h2>
+        </div>
+        <button type="button" class="sheet-close" id="close-emergency-btn" aria-label="Close emergency dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <a href="tel:+2348032563124" class="emergency-call-row">
+          <div>
+            <div style="font-size:15px; font-weight:650; color:var(--text);">High Cost 24/7 Emergency &amp; Maternity</div>
+            <div style="font-size:13px; color:var(--text-2);">No. 54 Bourmediene Rd, Narayi High Cost, Kaduna</div>
+          </div>
+          <span class="btn btn-emergency btn-sm tnum">Call 0803 256 3124</span>
+        </a>
+
+        <a href="tel:+2348063308313" class="emergency-call-row">
+          <div>
+            <div style="font-size:15px; font-weight:650; color:var(--text);">Emergency Line 2 · Ambulance &amp; Diagnostics</div>
+            <div style="font-size:13px; color:var(--text-2);">Kaduna, Manchok &amp; Samaru Kataf Rapid Dispatch</div>
+          </div>
+          <span class="btn btn-subtle btn-sm tnum">Call 0806 330 8313</span>
+        </a>
+
+        <a id="emergency-nearest-route" href="https://www.google.com/maps/dir/?api=1&destination=10.4710,7.4507" target="_blank" rel="noopener noreferrer" class="emergency-call-row">
+          <div>
+            <div style="font-size:15px; font-weight:650; color:var(--text);" id="emergency-route-title">Fastest Route to Nearest Branch</div>
+            <div style="font-size:13px; color:var(--text-2);" id="emergency-route-sub">Open turn-by-turn navigation in Google Maps</div>
+          </div>
+          <span class="btn btn-primary btn-sm">Directions →</span>
+        </a>
+
+        <div class="triage-note">
+          <strong>Call ahead if experiencing:</strong> active labor or obstetric bleeding, chest pain or breathing difficulty, severe trauma, high fever with convulsions, or sudden loss of consciousness. Calling allows our doctors to prepare the emergency bay before arrival.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

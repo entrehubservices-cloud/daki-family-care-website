@@ -1093,7 +1093,8 @@
           <div class="portal-grid-2">
             <div>
               <label class="field-label" for="pr-branch">Preferred Branch</label>
-              <select id="pr-branch" class="input">
+              <select id="pr-branch" class="input" required>
+                <option value="">Select preferred branch…</option>
                 <option value="highcost">Narayi High Cost, Kaduna</option>
                 <option value="manchok">Manchok Diagnostic Center</option>
                 <option value="samaru">Samaru Kataf Diagnostic Center</option>

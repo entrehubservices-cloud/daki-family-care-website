@@ -1547,7 +1547,53 @@ textarea:focus-visible {
 }
 
 .sheet--portal {
-  max-width: 580px;
+  max-width: 540px;
+}
+
+.sheet-head--centered {
+  position: relative;
+  justify-content: center;
+  padding: 22px 22px 16px;
+}
+
+.sheet-close--abs {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+.portal-brand-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.portal-logo-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 5px;
+  border: 1px solid rgba(0, 28, 142, 0.10);
+  box-shadow: 0 8px 24px rgba(0, 28, 142, 0.14);
+  display: grid;
+  place-items: center;
+}
+
+.portal-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.portal-modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--accent);
 }
 
 .portal-tabs {
@@ -1716,37 +1762,38 @@ textarea:focus-visible {
     padding-top: 8px;
     padding-bottom: 8px;
     flex-wrap: wrap;
+    justify-content: center;
     row-gap: 8px;
     column-gap: 8px;
   }
   .brand {
     min-height: 36px;
     gap: 8px;
-    flex: 1 1 auto;
-    min-width: 0;
+    width: 100%;
+    justify-content: center;
   }
   .brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
   }
   .brand-name {
-    font-size: 13.5px;
+    font-size: 14px;
     white-space: nowrap;
   }
   .brand-loc {
-    font-size: 9.5px;
+    font-size: 10px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .nav-actions {
-    gap: 6px;
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
   }
   .nav-actions .btn-sm {
-    min-height: 32px;
-    padding: 0 11px;
-    font-size: 11.5px;
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 12px;
   }
   /* Keep the animated nav pill rail visible & crisp on mobile as Row 2 */
   .nav-links {

@@ -366,6 +366,17 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mobile-cal-trigger,
+.mobile-cal-confirm {
+  display: none;
 }
 
 /* ── Buttons (≥ 44px touch targets for primary actions) ── */
@@ -1696,20 +1707,95 @@ textarea:focus-visible {
 }
 
 @media (max-width: 780px) {
-  .nav-links {
-    display: none;
-  }
   .hide-sm {
     display: none !important;
   }
   .nav-inner {
     height: auto;
-    min-height: 56px;
-    padding-top: 6px;
-    padding-bottom: 6px;
+    min-height: 54px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    column-gap: 8px;
+  }
+  .brand {
+    min-height: 36px;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .brand-name {
+    font-size: 13.5px;
+    white-space: nowrap;
   }
   .brand-loc {
-    font-size: 10.5px;
+    font-size: 9.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-actions {
+    gap: 6px;
+  }
+  .nav-actions .btn-sm {
+    min-height: 32px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+  /* Keep the animated nav pill rail visible & crisp on mobile as Row 2 */
+  .nav-links {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 3px;
+  }
+  .nav-link {
+    justify-content: center;
+    padding: 0 6px;
+    height: 32px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .nav-link::after {
+    left: 10px;
+    right: 10px;
+    bottom: 3px;
+  }
+  /* Mobile 2-step booking: Patient info FIRST, calendar pops up after tapping Select Date & Time */
+  .booking-col--cal {
+    display: none;
+  }
+  .booking-col--cal.mobile-open {
+    display: block;
+    animation: cal-pop 0.32s var(--ease-spring);
+  }
+  .mobile-cal-trigger {
+    display: inline-flex;
+  }
+  .booking-panel.cal-revealed .mobile-cal-trigger {
+    display: none;
+  }
+  .booking-panel:not(.cal-revealed) #booking-submit-btn,
+  .booking-panel:not(.cal-revealed) #booking-live-summary {
+    display: none;
+  }
+  .booking-panel.cal-revealed #booking-submit-btn {
+    display: none;
+  }
+  .booking-panel.cal-revealed .mobile-cal-confirm {
+    display: inline-flex;
+  }
+  @keyframes cal-pop {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
   }
   .hero--bg {
     padding-top: 34px;

@@ -767,6 +767,26 @@
   nameInput?.addEventListener('blur', validateName);
   phoneInput?.addEventListener('blur', validatePhone);
 
+  // Mobile 2-step booking: validate patient info first, then pop up Calendar & Time Picker
+  const bookingPanelEl = document.querySelector('.booking-panel');
+  const bookingCalCol = document.getElementById('booking-cal-col');
+
+  document.getElementById('mobile-pick-date-btn')?.addEventListener('click', () => {
+    const okBranch = validateBranch();
+    const okService = validateService();
+    const okName = validateName();
+    const okPhone = validatePhone();
+    if (!okBranch || !okService || !okName || !okPhone) return;
+
+    bookingPanelEl?.classList.add('cal-revealed');
+    bookingCalCol?.classList.add('mobile-open');
+    bookingCalCol?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('mobile-confirm-booking-btn')?.addEventListener('click', () => {
+    document.getElementById('booking-form')?.requestSubmit();
+  });
+
   document.getElementById('booking-form')?.addEventListener('submit', e => {
     e.preventDefault();
     const okBranch = validateBranch();

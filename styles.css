@@ -1444,7 +1444,7 @@ textarea:focus-visible {
 .hmo-marquee-track {
   display: flex;
   width: max-content;
-  animation: hmo-scroll 24s linear infinite;
+  animation: hmo-scroll 30s linear infinite;
   will-change: transform;
 }
 
@@ -1455,22 +1455,22 @@ textarea:focus-visible {
 .hmo-marquee-group {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding-right: 28px;
+  gap: 38px;
+  padding: 10px 38px 10px 0;
 }
 
-.hmo-item {
-  font-size: 14.5px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  color: var(--text);
-  white-space: nowrap;
+.hmo-logo {
+  height: 36px;
+  width: auto;
+  max-width: 132px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease-out-quart);
 }
 
-.hmo-dot {
-  color: var(--brand-magenta);
-  font-size: 14px;
-  font-weight: 700;
+.hmo-logo:hover {
+  transform: scale(1.1);
 }
 
 @keyframes hmo-scroll {

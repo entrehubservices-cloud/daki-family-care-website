@@ -306,24 +306,60 @@ textarea:focus-visible {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  background: rgba(0, 28, 142, 0.05);
+  padding: 4px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(0, 28, 142, 0.09);
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  height: 36px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 15px;
   border-radius: var(--r-pill);
   font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text-2);
-  transition: background 0.18s var(--ease-out-quart), color 0.18s var(--ease-out-quart);
+  font-weight: 600;
+  color: var(--text);
+  transition: background 0.2s var(--ease-out-quart), color 0.2s, transform 0.18s var(--ease-out-quart), box-shadow 0.2s;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-magenta);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s var(--ease-spring);
 }
 
 .nav-link:hover {
-  background: rgba(0,0,0,0.045);
-  color: var(--text);
+  background: #ffffff;
+  color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(0, 28, 142, 0.10);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link.active {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 28, 142, 0.22);
+}
+
+.nav-link.active::after {
+  background: rgba(255, 255, 255, 0.8);
 }
 
 .nav-actions {
@@ -403,6 +439,21 @@ textarea:focus-visible {
 
 .btn-subtle:hover {
   background: rgba(0,0,0,0.09);
+}
+
+.btn-directions {
+  background: #fff0f7;
+  color: var(--brand-magenta);
+  border: 1.5px solid rgba(200, 16, 126, 0.35);
+  box-shadow: 0 2px 10px rgba(200, 16, 126, 0.10);
+}
+
+.btn-directions:hover {
+  background: var(--brand-magenta);
+  color: #ffffff;
+  border-color: var(--brand-magenta);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(200, 16, 126, 0.28);
 }
 
 /* ── Hero (Full-Bleed Background Image + Liquid Glass Strip) ── */
@@ -619,39 +670,47 @@ textarea:focus-visible {
   text-decoration: underline;
 }
 
-/* Unified 3-column Trust Metrics Strip */
+/* High-Contrast Brand Metrics Strip (Royal Blue → Magenta Pop + Hover Motion) */
 .metrics-strip {
-  margin-top: 18px;
-  background: var(--surface);
+  margin-top: 20px;
+  background: linear-gradient(135deg, #001489 0%, #002ea8 58%, #8f0d62 100%);
   border-radius: var(--r-panel);
-  box-shadow: var(--sh-panel);
+  box-shadow: 0 16px 40px rgba(0, 20, 137, 0.22);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .metric-cell {
-  padding: 20px clamp(18px, 3vw, 26px);
+  padding: 24px clamp(20px, 3vw, 28px);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
+  transition: background 0.22s var(--ease-out-quart), transform 0.22s var(--ease-out-quart);
+}
+
+.metric-cell:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
 }
 
 .metric-cell + .metric-cell {
-  border-left: 1px solid var(--hairline);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .metric-num {
-  font-size: clamp(24px, 3.2vw, 32px);
-  font-weight: 700;
+  font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--text);
-  line-height: 1.1;
+  color: #ffffff;
+  line-height: 1.05;
 }
 
 .metric-label {
   font-size: 13.5px;
-  color: var(--text-2);
+  color: rgba(255, 255, 255, 0.86);
+  font-weight: 500;
 }
 
 /* Area Quick-Pick Pills (for instant 1-tap nearest branch) */
@@ -981,7 +1040,11 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
-/* ── Booking Calendar Section ── */
+/* ── Booking Calendar Section (Rich Brand Color Accent, Not Dull Grey) ── */
+.booking-panel {
+  border: 1px solid rgba(0, 28, 142, 0.12);
+}
+
 .booking-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -991,8 +1054,50 @@ textarea:focus-visible {
   padding: clamp(20px, 3vw, 28px);
 }
 
+.booking-col--cal {
+  background: linear-gradient(180deg, #f3f6ff 0%, #ffffff 100%);
+}
+
 .booking-col + .booking-col {
-  border-left: 1px solid var(--hairline);
+  border-left: 1px solid rgba(0, 28, 142, 0.10);
+}
+
+.booking-panel .field-label {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.booking-panel .input {
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 28, 142, 0.22);
+}
+
+.booking-panel .input:focus {
+  border-color: var(--brand-magenta);
+  box-shadow: 0 0 0 3px rgba(200, 16, 126, 0.10);
+}
+
+.booking-panel .slot-btn {
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 28, 142, 0.16);
+  color: var(--accent);
+}
+
+.booking-panel .slot-btn:hover {
+  background: #eef2ff;
+  border-color: var(--accent);
+}
+
+.booking-panel .slot-btn.active {
+  background: var(--brand-magenta);
+  border-color: var(--brand-magenta);
+  color: #ffffff;
+}
+
+.booking-panel .booking-summary-bar {
+  background: #f3f6ff;
+  border: 1px solid rgba(0, 28, 142, 0.14);
+  color: var(--accent);
 }
 
 .cal-header {

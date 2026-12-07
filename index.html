@@ -84,7 +84,7 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#booking" class="btn btn-primary">Book an Appointment →</a>
+            <a href="#booking" class="btn btn-primary">Book an Appointment</a>
             <a href="#directions" class="btn btn-secondary">Find Nearest Branch</a>
             <button type="button" class="btn btn-emergency" data-open-emergency>
               24/7 Emergency Desk
@@ -145,9 +145,9 @@
         </article>
       </div>
 
-      <div class="metrics-strip tnum" aria-label="Network highlights">
+      <div class="metrics-strip tnum" id="metrics-strip" aria-label="Network highlights">
         <div class="metric-cell">
-          <span class="metric-num">3</span>
+          <span class="metric-num" data-count-to="3">3</span>
           <span class="metric-label">Branches across Kaduna State</span>
         </div>
         <div class="metric-cell">
@@ -155,7 +155,7 @@
           <span class="metric-label">Emergency and maternity care</span>
         </div>
         <div class="metric-cell">
-          <span class="metric-num">6+</span>
+          <span class="metric-num" data-count-to="6" data-suffix="+">6+</span>
           <span class="metric-label">Accredited HMOs including KADCHMA and Hygeia</span>
         </div>
       </div>
@@ -260,10 +260,10 @@
             </div>
 
             <div class="branch-actions">
-              <a id="detail-gmaps" href="https://www.google.com/maps/dir/?api=1&destination=10.4710,7.4507" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                Google Maps Directions →
+              <a id="detail-gmaps" href="https://www.google.com/maps/dir/?api=1&destination=10.46469,7.44547" target="_blank" rel="noopener noreferrer" class="btn btn-directions btn-sm">
+                Google Maps Directions
               </a>
-              <a id="detail-amaps" href="https://maps.apple.com/?daddr=10.4710,7.4507" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">
+              <a id="detail-amaps" href="https://maps.apple.com/?daddr=10.46469,7.44547" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                 Apple Maps
               </a>
               <a id="detail-call" href="tel:+2348032563124" class="btn btn-subtle btn-sm">
@@ -284,16 +284,15 @@
     <section class="section wrap-grid" id="booking">
       <div class="section-head">
         <div>
-          <div class="eyebrow">ONLINE SCHEDULING</div>
           <h2 class="section-title">Book your visit</h2>
-          <p class="section-sub">Choose your nearest location, pick an available date and time, and receive an instant booking reference.</p>
+          <p class="section-sub">Choose your preferred branch, pick a date and time, and receive an instant booking reference.</p>
         </div>
       </div>
 
-      <div class="panel">
+      <div class="panel booking-panel">
         <div class="booking-grid" id="booking-form-container">
           <!-- Left column: Interactive Calendar + Time Slots -->
-          <div class="booking-col">
+          <div class="booking-col booking-col--cal">
             <div class="cal-header">
               <span class="cal-month tnum" id="cal-month-label">December 2026</span>
               <div class="cal-nav">
@@ -328,17 +327,20 @@
               <div>
                 <label class="field-label" for="book-branch">Facility Location</label>
                 <select id="book-branch" class="input" required>
-                  <option value="highcost">Family Specialist Hospital &amp; Maternity (High Cost, Kaduna)</option>
+                  <option value="">Select a facility…</option>
+                  <option value="highcost">Family Specialist Hospital &amp; Maternity (Narayi High Cost, Kaduna)</option>
                   <option value="manchok">Daki Medical &amp; Diagnostic Center (Manchok)</option>
                   <option value="samaru">Daki Medical &amp; Diagnostic Center (Samaru Kataf)</option>
                 </select>
+                <div class="field-error" id="err-branch" aria-live="polite"></div>
               </div>
 
               <div>
-                <label class="field-label" for="book-service">Department / Service</label>
+                <label class="field-label" for="book-service">Services</label>
                 <select id="book-service" class="input" required>
-                  <!-- Synced with branch -->
+                  <option value="">Select a service…</option>
                 </select>
+                <div class="field-error" id="err-service" aria-live="polite"></div>
               </div>
 
               <div>
@@ -354,11 +356,11 @@
               </div>
 
               <div class="booking-summary-bar tnum" id="booking-live-summary">
-                Select a date and time on the calendar to review your booking.
+                Select a facility, service, date, and time to review your appointment.
               </div>
 
               <button type="submit" class="btn btn-primary" style="width:100%;">
-                Confirm Appointment →
+                Confirm Appointment
               </button>
             </form>
           </div>
@@ -423,22 +425,20 @@
       </div>
     </section>
 
-    <!-- 7. Colored Liquid-Glass CTA Banner -->
+    <!-- 7. Urgent Care Banner (Clean Editorial, Zero AI Blur Orbs) -->
     <section class="section wrap-grid">
       <div class="cta-hero">
-        <div class="cta-orb-1" aria-hidden="true"></div>
-        <div class="cta-orb-2" aria-hidden="true"></div>
         <div class="cta-content">
           <h2>Need urgent medical attention right now?</h2>
           <p>
-            Our High Cost Specialist Hospital &amp; Maternity emergency desk is staffed 24 hours a day. Call ahead so our triage and maternity team can prepare before you arrive.
+            Our Narayi High Cost emergency and maternity desk is open 24 hours a day. Call ahead so our clinical team can prepare before you arrive.
           </p>
           <div class="cta-actions">
             <a href="tel:+2348032563124" class="cta-btn-glass glass-chip tnum">
               Call +234 803 256 3124
             </a>
             <button type="button" class="cta-btn-glass glass-chip" data-open-emergency>
-              Open Emergency Dispatch →
+              Open Emergency Desk
             </button>
           </div>
         </div>

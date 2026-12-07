@@ -193,12 +193,45 @@
 
   // ── 2. Sticky Nav Scroll-Edge Hairline (checklist.md) ──
   const siteNav = document.getElementById('site-nav');
+  const navLinks = Array.from(document.querySelectorAll('.nav-links .nav-link'));
+  const navSections = ['care', 'directions', 'booking'].map(id => document.getElementById(id)).filter(Boolean);
+
   function handleScroll() {
-    if (!siteNav) return;
-    siteNav.classList.toggle('scrolled', window.scrollY > 8);
+    if (siteNav) siteNav.classList.toggle('scrolled', window.scrollY > 8);
+    const y = window.scrollY + 140;
+    let activeId = '';
+    navSections.forEach(sec => {
+      if (y >= sec.offsetTop) activeId = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+    });
   }
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
+
+  // Animated count-up on the Brand Metrics Strip when scrolled into view
+  const metricsStrip = document.getElementById('metrics-strip');
+  if (metricsStrip && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        metricsStrip.querySelectorAll('[data-count-to]').forEach(el => {
+          const target = Number(el.dataset.countTo);
+          const suffix = el.dataset.suffix || '';
+          let cur = 0;
+          const step = () => {
+            cur++;
+            el.textContent = `${cur}${suffix}`;
+            if (cur < target) setTimeout(step, 85);
+          };
+          step();
+        });
+        obs.disconnect();
+      });
+    }, { threshold: 0.35 });
+    obs.observe(metricsStrip);
+  }
 
   // ── 3. Interactive Leaflet Map ──
   function initMap() {
@@ -345,13 +378,7 @@
       <span class="tnum" id="nearest-distance-badge">${distText}</span>
     `;
 
-    // Sync booking form branch & services
-    const bookBranch = document.getElementById('book-branch');
-    if (bookBranch && bookBranch.value !== branchId) {
-      bookBranch.value = branchId;
-      populateBookingServices(branchId);
-    }
-
+    // Keep booking form branch unselected unless user explicitly clicks "Book Here"
     updateMapPins(opts.fly !== false);
     renderAllBranchesList();
     updateBookingSummary();
@@ -396,7 +423,7 @@
             <p style="margin-top:4px; font-size:13.5px; color:var(--text-2);">${b.address} · <span class="tnum">${b.hours}</span></p>
           </div>
           <div class="locations-list-meta">
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm" onclick="event.stopPropagation();">Directions</a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}" target="_blank" rel="noopener noreferrer" class="btn btn-directions btn-sm" onclick="event.stopPropagation();">Directions</a>
             <button type="button" class="btn btn-primary btn-sm" data-book-branch="${id}">Book Here</button>
           </div>
         </div>
@@ -408,7 +435,14 @@
     const bookBtn = e.target.closest('button[data-book-branch]');
     if (bookBtn) {
       e.stopPropagation();
-      selectBranch(bookBtn.dataset.bookBranch);
+      const bId = bookBtn.dataset.bookBranch;
+      selectBranch(bId);
+      const bookBranch = document.getElementById('book-branch');
+      if (bookBranch) {
+        bookBranch.value = bId;
+        populateBookingServices(bId);
+        updateBookingSummary();
+      }
       document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
@@ -646,34 +680,73 @@
     updateBookingSummary();
   });
 
+  const ALL_SERVICES = [
+    'Antenatal Care (ANC) & Maternity Delivery',
+    'Specialist Consultation & General Medicine',
+    'General & Obstetric Surgery (C-Section)',
+    '24/7 Emergency & Trauma Care',
+    'Clinical Laboratory & Blood Chemistry',
+    'Obstetric & Abdominal Ultrasound Scan',
+    'ECG & Cardiovascular Screening',
+    'Malaria, Typhoid & Infectious Disease Panel',
+    'Full Body Health Checkup & Medicals'
+  ];
+
   function populateBookingServices(branchId) {
     const select = document.getElementById('book-service');
-    if (!select || !BRANCHES[branchId]) return;
-    select.innerHTML = BRANCHES[branchId].services
-      .map(s => `<option value="${s}">${s}</option>`)
-      .join('');
+    if (!select) return;
+    const list = branchId && BRANCHES[branchId] ? BRANCHES[branchId].services : ALL_SERVICES;
+    select.innerHTML = '<option value="">Select a service…</option>' +
+      list.map(s => `<option value="${s}">${s}</option>`).join('');
   }
 
   document.getElementById('book-branch')?.addEventListener('change', e => {
     populateBookingServices(e.target.value);
-    selectBranch(e.target.value, { fly: false });
+    if (e.target.value) selectBranch(e.target.value, { fly: false });
+    validateBranch();
+    updateBookingSummary();
   });
 
-  document.getElementById('book-service')?.addEventListener('change', updateBookingSummary);
+  document.getElementById('book-service')?.addEventListener('change', () => {
+    validateService();
+    updateBookingSummary();
+  });
 
   function updateBookingSummary() {
     const el = document.getElementById('booking-live-summary');
-    const branchId = document.getElementById('book-branch')?.value || activeBranchId;
+    const branchId = document.getElementById('book-branch')?.value || '';
     const service = document.getElementById('book-service')?.value || '';
-    if (!el || !BRANCHES[branchId]) return;
+    if (!el) return;
+    if (!branchId || !service) {
+      el.innerHTML = `Selected slot: <strong>${formatDateNice(selectedDate)}</strong> at <strong>${selectedSlot}</strong>. Choose a facility and service above.`;
+      return;
+    }
     el.innerHTML = `<strong>${BRANCHES[branchId].shortName}</strong> · ${service}<br>${formatDateNice(selectedDate)} at <strong>${selectedSlot}</strong>`;
   }
 
   // Inline validation (not just on submit)
+  const branchInput = document.getElementById('book-branch');
+  const serviceInput = document.getElementById('book-service');
   const nameInput = document.getElementById('book-name');
   const phoneInput = document.getElementById('book-phone');
+  const errBranch = document.getElementById('err-branch');
+  const errService = document.getElementById('err-service');
   const errName = document.getElementById('err-name');
   const errPhone = document.getElementById('err-phone');
+
+  function validateBranch() {
+    const ok = Boolean(branchInput?.value);
+    branchInput?.classList.toggle('invalid', !ok);
+    if (errBranch) errBranch.textContent = ok ? '' : 'Please select a facility location.';
+    return ok;
+  }
+
+  function validateService() {
+    const ok = Boolean(serviceInput?.value);
+    serviceInput?.classList.toggle('invalid', !ok);
+    if (errService) errService.textContent = ok ? '' : 'Please select a service.';
+    return ok;
+  }
 
   function validateName() {
     const val = nameInput.value.trim();
@@ -696,9 +769,11 @@
 
   document.getElementById('booking-form')?.addEventListener('submit', e => {
     e.preventDefault();
+    const okBranch = validateBranch();
+    const okService = validateService();
     const okName = validateName();
     const okPhone = validatePhone();
-    if (!okName || !okPhone) return;
+    if (!okBranch || !okService || !okName || !okPhone) return;
 
     const branchId = document.getElementById('book-branch').value;
     const branch = BRANCHES[branchId];
@@ -1152,10 +1227,9 @@
   setPortalSession(getPortalSession());
 
   // ── Boot ──
-  populateBookingServices(activeBranchId);
+  populateBookingServices('');
   renderCalendar();
   renderTimeSlots();
-  renderServices();
   initMap();
   selectBranch(activeBranchId, { fly: false });
 })();

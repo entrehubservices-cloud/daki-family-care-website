@@ -80,7 +80,7 @@
           <h1 class="hero-title">Family specialist care and diagnostics, closer to you.</h1>
 
           <p class="hero-sub">
-            Modern maternity, specialist consultations, 24/7 emergency medicine, and accredited diagnostics across Narayi High Cost Kaduna, Manchok, and Samaru Kataf.
+            Maternity, specialist consultations, 24/7 emergency care, and medical diagnostics across Kaduna State.
           </p>
 
           <div class="hero-actions">
@@ -114,9 +114,8 @@
     <section class="section wrap-grid" id="care">
       <div class="section-head">
         <div>
-          <div class="eyebrow">CARE &amp; FACILITIES</div>
-          <h2 class="section-title">Built around every stage of family health</h2>
-          <p class="section-sub">From safe deliveries in Narayi High Cost to same-day pathology and ultrasound scans in Southern Kaduna.</p>
+          <h2 class="section-title">Care for every stage of family health</h2>
+          <p class="section-sub">Trusted doctors, midwives, and laboratory scientists serving families across Kaduna State.</p>
         </div>
       </div>
 
@@ -126,14 +125,10 @@
             <img src="assets/maternity-care.jpg" alt="Obstetrician reviewing an antenatal ultrasound with an expectant mother">
           </div>
           <div class="showcase-body">
-            <span class="eyebrow">FAMILY CARE &amp; MATERNITY</span>
-            <h3>Maternity, antenatal &amp; specialist family care</h3>
+            <h3>Maternity, Antenatal &amp; Family Care</h3>
             <p>
-              Compassionate obstetricians, modern delivery suites, specialist consultations, and 24/7 emergency care dedicated to restoring family health across Kaduna State.
+              Experienced doctors and midwives supporting mothers, children, and families with antenatal clinics, safe deliveries, surgery, and round-the-clock emergency care.
             </p>
-            <button type="button" class="showcase-link" data-jump-branch="highcost">
-              Find your nearest branch &amp; directions →
-            </button>
           </div>
         </article>
 
@@ -142,14 +137,10 @@
             <img src="assets/diagnostics-lab.jpg" alt="Medical laboratory scientist operating modern diagnostic equipment">
           </div>
           <div class="showcase-body">
-            <span class="eyebrow">MEDICAL DIAGNOSTICS</span>
-            <h3>Precision laboratory &amp; imaging diagnostics</h3>
+            <h3>Medical Laboratory &amp; Scans</h3>
             <p>
-              Comprehensive blood chemistry, microbiology, digital obstetric ultrasound, ECG, and accredited primary care accessible across our Kaduna network.
+              Fast, accurate blood tests, microbiology, pregnancy and abdominal ultrasound scans, ECG checks, and everyday outpatient care close to home.
             </p>
-            <button type="button" class="showcase-link" data-jump-branch="manchok">
-              View all locations on the map →
-            </button>
           </div>
         </article>
       </div>
@@ -157,15 +148,15 @@
       <div class="metrics-strip tnum" aria-label="Network highlights">
         <div class="metric-cell">
           <span class="metric-num">3</span>
-          <span class="metric-label">Integrated branches across Kaduna State</span>
+          <span class="metric-label">Branches across Kaduna State</span>
         </div>
         <div class="metric-cell">
           <span class="metric-num">24/7</span>
-          <span class="metric-label">Emergency, trauma &amp; maternity coverage</span>
+          <span class="metric-label">Emergency and maternity care</span>
         </div>
         <div class="metric-cell">
           <span class="metric-num">6+</span>
-          <span class="metric-label">Accredited HMOs including KADCHMA &amp; Hygeia</span>
+          <span class="metric-label">Accredited HMOs including KADCHMA and Hygeia</span>
         </div>
       </div>
     </section>
@@ -174,26 +165,28 @@
     <section class="section wrap-grid" id="directions">
       <div class="section-head">
         <div>
-          <div class="eyebrow">LOCATIONS &amp; DIRECTIONS</div>
           <h2 class="section-title">Choose the branch nearest to you</h2>
         </div>
-        <button type="button" class="btn btn-subtle btn-sm" id="map-overview-btn">
-          View All 3 Locations
+        <button type="button" class="btn btn-primary btn-sm" id="map-overview-btn" aria-expanded="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>View All 3 Locations</span>
         </button>
       </div>
 
-      <!-- Unified Location Switcher + Accurate Nearest Finder -->
+      <!-- Unified Location Switcher + Nearest Facility Picker -->
       <div class="locator-panel" style="margin-top:0; margin-bottom:16px;" aria-label="Choose your nearest branch">
         <div class="locator-top">
           <div class="seg" id="branch-seg" role="tablist" aria-label="Hospital Locations">
             <button type="button" role="tab" data-branch="highcost" class="active--black" aria-selected="true">
-              1. High Cost · Kaduna
+              Narayi High Cost
             </button>
             <button type="button" role="tab" data-branch="manchok" aria-selected="false">
-              2. Manchok
+              Manchok
             </button>
             <button type="button" role="tab" data-branch="samaru" aria-selected="false">
-              3. Samaru Kataf
+              Samaru Kataf
             </button>
           </div>
 
@@ -204,31 +197,19 @@
               </svg>
               Use GPS Location
             </button>
-
-            <select id="area-quick-select" class="area-select" aria-label="Or choose your area in Kaduna">
-              <option value="">Or select your area…</option>
-              <option value="narayi">Narayi / Barnawa / High Cost</option>
-              <option value="kaduna-central">Kaduna Central / Ungwan Rimi</option>
-              <option value="sabon-tasha">Sabon Tasha / Chikun</option>
-              <option value="manchok">Manchok / Kaura / Kagoro</option>
-              <option value="kafanchan">Kafanchan / Jema'a</option>
-              <option value="samaru-kataf">Samaru Kataf / Zonkwa / Zangon Kataf</option>
-            </select>
           </div>
         </div>
 
-        <div class="area-pills" id="area-pills" aria-label="Quick select your Kaduna neighborhood">
-          <span class="area-pills-label">I'm near:</span>
-          <button type="button" class="area-pill" data-area="narayi">Narayi / High Cost</button>
-          <button type="button" class="area-pill" data-area="kaduna-central">Kaduna Central</button>
-          <button type="button" class="area-pill" data-area="sabon-tasha">Sabon Tasha</button>
-          <button type="button" class="area-pill" data-area="manchok">Manchok / Kaura</button>
-          <button type="button" class="area-pill" data-area="samaru-kataf">Samaru Kataf / Zonkwa</button>
+        <div class="area-pills" id="area-pills" aria-label="Pick the facility nearest to you">
+          <span class="area-pills-label">Nearest facility to me:</span>
+          <button type="button" class="area-pill" data-area="narayi">Narayi High Cost</button>
+          <button type="button" class="area-pill" data-area="manchok">Manchok</button>
+          <button type="button" class="area-pill" data-area="samaru-kataf">Samaru Kataf</button>
         </div>
 
         <div class="locator-status" id="locator-status" aria-live="polite">
-          <span>Selected: <strong>Family Specialist Hospital &amp; Maternity (High Cost, Kaduna)</strong> — Open 24 Hours · 7 Days</span>
-          <span class="tnum" id="nearest-distance-badge">Tap your neighborhood above or use GPS</span>
+          <span>Selected: <strong>Family Specialist Hospital &amp; Maternity (Narayi High Cost)</strong>, Open 24 Hours, 7 Days</span>
+          <span class="tnum" id="nearest-distance-badge">Pick your nearest facility above or use GPS</span>
         </div>
       </div>
 
@@ -293,9 +274,9 @@
         </div>
       </div>
 
-      <!-- Unified 3-Location Overview List (Hairline-separated panel) -->
-      <div class="panel" style="margin-top:16px;" id="all-branches-list" aria-label="All three locations">
-        <!-- Populated dynamically by app.js with live distances -->
+      <!-- Unified 3-Location Overview List (Revealed only when user clicks "View All 3 Locations") -->
+      <div class="panel" style="margin-top:16px; display:none;" id="all-branches-list" aria-label="All three locations">
+        <!-- Populated dynamically by app.js -->
       </div>
     </section>
 
@@ -449,9 +430,6 @@
           <strong style="color:var(--accent);">Family Care Specialist Hospital &amp; Maternity · Daki Diagnostics</strong><br>
           <span style="color:var(--brand-magenta); font-weight:600;">…Restoring Family Health</span> · Kaduna State, Nigeria
         </div>
-      </div>
-      <div class="tnum">
-        High Cost · Manchok · Samaru Kataf · <a href="mailto:familicarespecialisthospital20@gmail.com" style="color:var(--accent-link);">familicarespecialisthospital20@gmail.com</a>
       </div>
     </div>
   </footer>

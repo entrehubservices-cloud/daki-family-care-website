@@ -41,7 +41,7 @@
       tagline: 'Accredited primary healthcare and medical diagnostic center serving Manchok, Kaura LGA, and surrounding communities.',
       address: 'No. 27 Jankasa, Manchok, Kaura LGA, Kaduna State',
       landmark: 'Jankasa Road, Manchok Town Center',
-      hours: 'Mon–Sat 7:30 AM – 8:00 PM · Urgent On-Call',
+      hours: 'Mon-Sat 7:30 AM to 8:00 PM, Urgent On-Call',
       phone: '+234 803 256 3124',
       phoneRaw: '+2348032563124',
       altPhone: '+234 806 330 8313',
@@ -66,7 +66,7 @@
       tagline: 'Trusted diagnostic laboratory and outpatient care center serving Samaru Kataf and Zangon Kataf LGA with rapid test turnaround.',
       address: 'Main Market Road, Samaru Kataf, Zangon Kataf LGA, Kaduna State',
       landmark: 'Samaru Kataf Town Center',
-      hours: 'Mon–Sat 7:30 AM – 8:00 PM · Urgent On-Call',
+      hours: 'Mon-Sat 7:30 AM to 8:00 PM, Urgent On-Call',
       phone: '+234 806 330 8313',
       phoneRaw: '+2348063308313',
       altPhone: '+234 803 256 3124',
@@ -129,14 +129,11 @@
     }
   ];
 
-  // Reference areas in Kaduna State for manual nearest-branch lookup
+  // Nearest facility quick points (only the 3 hospital/diagnostic locations)
   const KADUNA_AREAS = {
-    narayi: { label: 'Narayi / Barnawa / High Cost', lat: 10.4680, lng: 7.4480 },
-    'kaduna-central': { label: 'Kaduna Central / Ungwan Rimi', lat: 10.5222, lng: 7.4383 },
-    'sabon-tasha': { label: 'Sabon Tasha / Chikun', lat: 10.4400, lng: 7.4600 },
-    manchok: { label: 'Manchok / Kaura / Kagoro', lat: 9.6900, lng: 8.5000 },
-    kafanchan: { label: "Kafanchan / Jema'a", lat: 9.5813, lng: 8.2926 },
-    'samaru-kataf': { label: 'Samaru Kataf / Zonkwa', lat: 9.7580, lng: 8.3830 }
+    narayi: { label: 'Narayi High Cost', lat: 10.46469, lng: 7.44547 },
+    manchok: { label: 'Manchok', lat: 9.6870, lng: 8.5005 },
+    'samaru-kataf': { label: 'Samaru Kataf', lat: 9.7582, lng: 8.3831 }
   };
 
   const TIME_SLOTS = ['08:30 AM', '10:00 AM', '11:30 AM', '01:30 PM', '03:00 PM', '04:30 PM'];
@@ -264,11 +261,27 @@
   }
 
   document.getElementById('map-overview-btn')?.addEventListener('click', () => {
-    if (!map || typeof L === 'undefined') return;
-    const bounds = L.latLngBounds(
-      Object.values(BRANCHES).map(b => [b.lat, b.lng])
-    );
-    map.fitBounds(bounds, { padding: [48, 48] });
+    const btn = document.getElementById('map-overview-btn');
+    const listPanel = document.getElementById('all-branches-list');
+    const isHidden = !listPanel || listPanel.style.display === 'none';
+
+    if (listPanel) {
+      listPanel.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) {
+        listPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(isHidden));
+      const label = btn.querySelector('span');
+      if (label) label.textContent = isHidden ? 'Hide Locations List' : 'View All 3 Locations';
+    }
+    if (isHidden && map && typeof L !== 'undefined') {
+      const bounds = L.latLngBounds(
+        Object.values(BRANCHES).map(b => [b.lat, b.lng])
+      );
+      map.fitBounds(bounds, { padding: [48, 48] });
+    }
   });
 
   // ── 4. Select Branch & Sync Entire Page ──
@@ -317,9 +330,9 @@
     const dist = userDistances[branchId];
     const distText = typeof dist === 'number'
       ? `~${dist.toFixed(1)} km from your selected point`
-      : 'Select your area or tap Find Nearest Branch';
+      : 'Pick your nearest facility above or use GPS';
     statusEl.innerHTML = `
-      <span>Selected: <strong>${b.name}</strong> — ${b.hours}</span>
+      <span>Selected: <strong>${b.name}</strong>, ${b.hours}</span>
       <span class="tnum" id="nearest-distance-badge">${distText}</span>
     `;
 
@@ -434,7 +447,7 @@
           btn.textContent = 'Use GPS Location';
           const accKm = (acc / 1000).toFixed(0);
           if (badge) {
-            badge.innerHTML = `<strong style="color:#c71f16;">Coarse ISP location (±${accKm} km)</strong> — tap your Kaduna area above for exact routing`;
+            badge.innerHTML = `<strong style="color:#c71f16;">Approximate ISP location (±${accKm} km).</strong> Pick your nearest facility above.`;
           }
           document.getElementById('area-pills')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;

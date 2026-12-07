@@ -174,7 +174,16 @@
     });
   }
 
-  // ── 0. Breathing Brand Splash Dismiss ──
+  // ── 0. Always Start at Top on Refresh + Breathing Brand Splash ──
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  if (window.location.hash) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+
   const splash = document.getElementById('brand-splash');
   if (splash) {
     const dismissSplash = () => splash.classList.add('hidden');
@@ -909,16 +918,12 @@
 
         <div class="portal-card">
           <strong style="font-size:14px;">Home Branch &amp; Quick Contact</strong>
-          <div style="font-size:13px; color:var(--text-2);">${b.name} — ${b.address}</div>
+          <div style="font-size:13px; color:var(--text-2);">${b.name}, ${b.address}</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
             <a href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">Branch Directions</a>
             <a href="tel:${b.phoneRaw}" class="btn btn-subtle btn-sm tnum">Call ${b.phone}</a>
             <button type="button" class="btn btn-subtle btn-sm" id="portal-signout-btn" style="margin-left:auto;">Sign Out</button>
           </div>
-        </div>
-
-        <div class="portal-privacy">
-          <strong>Medical Confidentiality Notice:</strong> To protect your privacy and clinical safety, detailed medical records, clinical notes, diagnoses, and laboratory reports are never exposed on the public website. Your doctor reviews all clinical records with you privately during your visit.
         </div>
       `;
 
@@ -937,30 +942,34 @@
       return;
     }
 
-    // Signed-Out View: Sign In (Phone or Email) / New Patient Pre-Registration
-    portalBody.innerHTML = `
-      <div class="portal-tabs" role="tablist">
-        <button type="button" data-ptab="signin" class="${portalAuthTab === 'signin' ? 'active' : ''}">Login</button>
-        <button type="button" data-ptab="register" class="${portalAuthTab === 'register' ? 'active' : ''}">Sign Up</button>
-      </div>
+    // Signed-Out Views: Login (default) | Create Account | Forgot Password
+    const portalTitle = document.getElementById('portal-title');
+    if (portalTitle) {
+      portalTitle.textContent = portalAuthTab === 'register'
+        ? 'Create Your Account'
+        : (portalAuthTab === 'forgot' ? 'Reset Your Password' : 'Login to Your Account');
+    }
 
-      ${portalAuthTab === 'signin' ? `
-        <form id="portal-signin-form" class="form-stack">
+    if (portalAuthTab === 'forgot') {
+      portalBody.innerHTML = `
+        <form id="portal-forgot-form" class="form-stack">
           <div>
-            <label class="field-label" for="ps-identifier">Phone Number or Email Address</label>
-            <input id="ps-identifier" class="input" required placeholder="e.g. 0803 000 0000 or name@email.com">
+            <label class="field-label" for="pf-identifier">Registered Phone Number or Email</label>
+            <input id="pf-identifier" class="input" required placeholder="e.g. 0803 000 0000 or name@email.com">
           </div>
           <div>
-            <label class="field-label" for="ps-pin">Account PIN</label>
-            <input id="ps-pin" type="password" class="input tnum" required placeholder="Enter your 4–6 digit PIN">
+            <label class="field-label" for="pf-new-pin">New Password / PIN (min. 4 characters)</label>
+            <input id="pf-new-pin" type="password" minlength="4" class="input" required placeholder="Enter new password or PIN">
           </div>
-          <div class="field-error" id="ps-err" aria-live="polite"></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Login →</button>
+          <div class="field-error" id="pf-err" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Reset Password →</button>
         </form>
-        <div class="portal-privacy">
-          <strong>Medical Confidentiality:</strong> View your upcoming appointments, home branch directions, and pre-registration ID. Sensitive medical records remain strictly confidential inside the hospital EMR.
+        <div style="text-align:center; font-size:13px; color:var(--text-2); margin-top:4px;">
+          Remembered your password? <button type="button" data-ptab="signin" style="background:none; border:none; color:var(--accent-link); font-weight:650; cursor:pointer;">Back to Login</button>
         </div>
-      ` : `
+      `;
+    } else if (portalAuthTab === 'register') {
+      portalBody.innerHTML = `
         <form id="portal-register-form" class="form-stack">
           <div class="portal-grid-2">
             <div>
@@ -996,24 +1005,70 @@
               </select>
             </div>
             <div>
-              <label class="field-label" for="pr-pin">Create Account PIN (4–6 digits)</label>
-              <input id="pr-pin" type="password" minlength="4" maxlength="6" class="input tnum" required placeholder="e.g. 4820">
+              <label class="field-label" for="pr-pin">Create Password / PIN</label>
+              <input id="pr-pin" type="password" minlength="4" class="input" required placeholder="Min. 4 characters">
             </div>
           </div>
           <div class="field-error" id="pr-err" aria-live="polite"></div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Create Account →</button>
         </form>
-        <div class="portal-privacy">
-          New online accounts start as <strong>Pending Hospital Finalization</strong> and are finalized at the Front Desk on your first hospital visit.
+        <div style="text-align:center; font-size:13px; color:var(--text-2); margin-top:4px;">
+          Already have an account? <button type="button" data-ptab="signin" style="background:none; border:none; color:var(--accent-link); font-weight:650; cursor:pointer;">Login</button>
         </div>
-      `}
-    `;
+      `;
+    } else {
+      portalBody.innerHTML = `
+        <form id="portal-signin-form" class="form-stack">
+          <div>
+            <label class="field-label" for="ps-identifier">Phone Number or Email Address</label>
+            <input id="ps-identifier" class="input" required placeholder="e.g. 0803 000 0000 or name@email.com">
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label class="field-label" for="ps-pin" style="margin-bottom:0;">Password / PIN</label>
+              <button type="button" data-ptab="forgot" style="background:none; border:none; font-size:12px; font-weight:600; color:var(--accent-link); cursor:pointer;">Forgot Password?</button>
+            </div>
+            <input id="ps-pin" type="password" class="input" required placeholder="Enter your password or PIN">
+          </div>
+          <div class="field-error" id="ps-err" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login →</button>
+        </form>
+        <div style="text-align:center; font-size:13px; color:var(--text-2); margin-top:6px;">
+          New patient? <button type="button" data-ptab="register" style="background:none; border:none; color:var(--accent-link); font-weight:650; cursor:pointer;">Create an account</button>
+        </div>
+      `;
+    }
 
     portalBody.querySelectorAll('[data-ptab]').forEach(btn => {
       btn.addEventListener('click', () => {
         portalAuthTab = btn.dataset.ptab;
         renderPortal();
       });
+    });
+
+    document.getElementById('portal-forgot-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const rawId = document.getElementById('pf-identifier').value.trim().toLowerCase();
+      const cleanDigits = rawId.replace(/\D/g, '');
+      const newPin = document.getElementById('pf-new-pin').value.trim();
+      const accounts = loadPortalAccounts();
+      const match = accounts.find(a =>
+        (cleanDigits.length >= 7 && (a.phone || '').replace(/\D/g, '') === cleanDigits) ||
+        (a.email && a.email.toLowerCase() === rawId)
+      );
+      if (!match) {
+        document.getElementById('pf-err').textContent = 'No account found with that phone number or email address.';
+        return;
+      }
+      match.pin = newPin;
+      savePortalAccounts(accounts);
+      portalAuthTab = 'signin';
+      renderPortal();
+      const errEl = document.getElementById('ps-err');
+      if (errEl) {
+        errEl.style.color = '#1b7a33';
+        errEl.textContent = 'Password updated successfully. You can now login.';
+      }
     });
 
     document.getElementById('portal-signin-form')?.addEventListener('submit', e => {

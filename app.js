@@ -681,7 +681,6 @@
     const branchId = document.getElementById('book-branch').value;
     const branch = BRANCHES[branchId];
     const service = document.getElementById('book-service').value;
-    const hmo = document.getElementById('book-hmo').value;
     const ref = `DK-${selectedDate.getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
 
     lastBooking = {
@@ -690,7 +689,6 @@
       phone: phoneInput.value.trim(),
       branch,
       service,
-      hmo,
       date: new Date(selectedDate.getTime()),
       slot: selectedSlot
     };
@@ -699,7 +697,7 @@
     document.getElementById('confirm-details').innerHTML = `
       <strong>${lastBooking.patient}</strong> (${lastBooking.phone})<br>
       <strong>${branch.name}</strong> · ${service}<br>
-      <span class="tnum">${formatDateNice(lastBooking.date)} at ${lastBooking.slot}</span> · Plan: ${hmo}<br>
+      <span class="tnum">${formatDateNice(lastBooking.date)} at ${lastBooking.slot}</span><br>
       Address: ${branch.address}
     `;
     document.getElementById('confirm-directions-link').href =
@@ -741,7 +739,7 @@
       `DTEND:${fmt(end)}`,
       `SUMMARY:${lastBooking.service} — ${lastBooking.branch.name}`,
       `LOCATION:${lastBooking.branch.address}`,
-      `DESCRIPTION:Ref ${lastBooking.ref} | Patient: ${lastBooking.patient} | Plan: ${lastBooking.hmo} | Phone: ${lastBooking.branch.phone}`,
+      `DESCRIPTION:Ref ${lastBooking.ref} | Patient: ${lastBooking.patient} | Phone: ${lastBooking.branch.phone}`,
       'END:VEVENT',
       'END:VCALENDAR'
     ].join('\r\n');
@@ -812,7 +810,7 @@
       else sessionStorage.removeItem(PORTAL_SESSION_KEY);
     } catch (_) {}
     if (openPortalBtn) {
-      openPortalBtn.textContent = acc ? `My Account (${acc.name.split(' ')[0]})` : 'Patient Portal';
+      openPortalBtn.textContent = acc ? `My Account (${acc.name.split(' ')[0]})` : 'Login / Sign Up';
     }
   }
 
@@ -832,8 +830,7 @@
       branchLng: booking.branch.lng,
       service: booking.service,
       date: formatDateNice(booking.date),
-      slot: booking.slot,
-      hmo: booking.hmo
+      slot: booking.slot
     });
     savePortalAccounts(accounts);
     if (sess && sess.id === target.id) setPortalSession(target);
@@ -873,7 +870,6 @@
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; font-size:12.5px; color:var(--text-2);" class="tnum">
             <span class="tag tag--accent">Ref: ${fresh.id}</span>
             <span class="tag">Branch: ${b.shortName}</span>
-            <span class="tag">Plan: ${fresh.hmo}</span>
           </div>
           ${!fresh.finalized ? `
             <p style="font-size:12.5px; color:var(--text-2); margin-top:4px; line-height:1.5;">
@@ -918,8 +914,6 @@
         selectBranch(fresh.branchId, { fly: false });
         if (nameInput) nameInput.value = fresh.name;
         if (phoneInput) phoneInput.value = fresh.phone;
-        const hmoSel = document.getElementById('book-hmo');
-        if (hmoSel && fresh.hmo) hmoSel.value = fresh.hmo;
         document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
       });
 
@@ -933,8 +927,8 @@
     // Signed-Out View: Sign In (Phone or Email) / New Patient Pre-Registration
     portalBody.innerHTML = `
       <div class="portal-tabs" role="tablist">
-        <button type="button" data-ptab="signin" class="${portalAuthTab === 'signin' ? 'active' : ''}">Returning Patient Sign In</button>
-        <button type="button" data-ptab="register" class="${portalAuthTab === 'register' ? 'active' : ''}">New Patient Account</button>
+        <button type="button" data-ptab="signin" class="${portalAuthTab === 'signin' ? 'active' : ''}">Login</button>
+        <button type="button" data-ptab="register" class="${portalAuthTab === 'register' ? 'active' : ''}">Sign Up</button>
       </div>
 
       ${portalAuthTab === 'signin' ? `
@@ -944,14 +938,14 @@
             <input id="ps-identifier" class="input" required placeholder="e.g. 0803 000 0000 or name@email.com">
           </div>
           <div>
-            <label class="field-label" for="ps-pin">Portal PIN</label>
+            <label class="field-label" for="ps-pin">Account PIN</label>
             <input id="ps-pin" type="password" class="input tnum" required placeholder="Enter your 4–6 digit PIN">
           </div>
           <div class="field-error" id="ps-err" aria-live="polite"></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Patient Portal →</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login →</button>
         </form>
         <div class="portal-privacy">
-          <strong>Privacy-First Portal:</strong> View your upcoming appointments, home branch directions, HMO status, and pre-registration ID. Sensitive medical records remain strictly confidential inside the hospital EMR.
+          <strong>Medical Confidentiality:</strong> View your upcoming appointments, home branch directions, and pre-registration ID. Sensitive medical records remain strictly confidential inside the hospital EMR.
         </div>
       ` : `
         <form id="portal-register-form" class="form-stack">
@@ -989,26 +983,15 @@
               </select>
             </div>
             <div>
-              <label class="field-label" for="pr-hmo">Payment / HMO Plan</label>
-              <select id="pr-hmo" class="input">
-                <option value="Self-Pay">Self-Pay</option>
-                <option value="KADCHMA">KADCHMA</option>
-                <option value="Hygeia HMO">Hygeia HMO</option>
-                <option value="Reliance HMO">Reliance HMO</option>
-                <option value="Bastion HMO">Bastion HMO</option>
-                <option value="Zenor Healthcare">Zenor Healthcare</option>
-              </select>
+              <label class="field-label" for="pr-pin">Create Account PIN (4–6 digits)</label>
+              <input id="pr-pin" type="password" minlength="4" maxlength="6" class="input tnum" required placeholder="e.g. 4820">
             </div>
           </div>
-          <div>
-            <label class="field-label" for="pr-pin">Create Portal PIN (4–6 digits)</label>
-            <input id="pr-pin" type="password" minlength="4" maxlength="6" class="input tnum" required placeholder="e.g. 4820">
-          </div>
           <div class="field-error" id="pr-err" aria-live="polite"></div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Create Pre-Registered Account →</button>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Account →</button>
         </form>
         <div class="portal-privacy">
-          New online accounts start as <strong>Pending Hospital Finalization</strong> and are verified at the Front Desk on your first hospital visit.
+          New online accounts start as <strong>Pending Hospital Finalization</strong> and are finalized at the Front Desk on your first hospital visit.
         </div>
       `}
     `;
@@ -1047,13 +1030,12 @@
       const email = document.getElementById('pr-email').value.trim();
       const address = document.getElementById('pr-address').value.trim();
       const branchId = document.getElementById('pr-branch').value;
-      const hmo = document.getElementById('pr-hmo').value;
       const pin = document.getElementById('pr-pin').value.trim();
 
       const accounts = loadPortalAccounts();
       const cleanPhone = phone.replace(/\D/g, '');
       if (accounts.some(a => (a.phone || '').replace(/\D/g, '') === cleanPhone || (a.email && a.email.toLowerCase() === email.toLowerCase()))) {
-        document.getElementById('pr-err').textContent = 'An account with this phone number or email already exists. Please sign in.';
+        document.getElementById('pr-err').textContent = 'An account with this phone number or email already exists. Please login.';
         return;
       }
 
@@ -1066,7 +1048,6 @@
         email,
         address,
         branchId,
-        hmo,
         pin,
         finalized: false,
         appointments: []

@@ -46,12 +46,11 @@
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link" href="#care">Care &amp; Facilities</a>
         <a class="nav-link" href="#directions">Locations &amp; Map</a>
-        <a class="nav-link" href="#services">Services</a>
         <a class="nav-link" href="#booking">Book Visit</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-subtle btn-sm" id="open-portal-btn" aria-haspopup="dialog">Patient Portal</button>
+        <button type="button" class="btn btn-subtle btn-sm" id="open-portal-btn" aria-haspopup="dialog">Login / Sign Up</button>
         <button type="button" class="btn btn-emergency btn-sm" data-open-emergency aria-haspopup="dialog">
           <span class="live-dot live-dot--red" style="background:#fff; width:6px; height:6px; animation:none;"></span>
           Emergency
@@ -96,17 +95,14 @@
         <!-- Floating Liquid Glass 3-Branch Strip anchored at bottom of hero -->
         <div class="hero-glass-bar hero-glass-bar--static" aria-label="Jump to branch">
           <button type="button" class="hero-glass-item" data-jump-branch="highcost">
-            <span class="hero-glass-kicker">01 · Open 24/7</span>
             <span class="hero-glass-title">Narayi High Cost, Kaduna</span>
             <span class="hero-glass-sub">Specialist Hospital &amp; Maternity</span>
           </button>
           <button type="button" class="hero-glass-item" data-jump-branch="manchok">
-            <span class="hero-glass-kicker">02 · KADCHMA Accredited</span>
             <span class="hero-glass-title">Manchok, Kaura LGA</span>
             <span class="hero-glass-sub">Daki Medical &amp; Diagnostic Center</span>
           </button>
           <button type="button" class="hero-glass-item" data-jump-branch="samaru">
-            <span class="hero-glass-kicker">03 · Rapid Lab &amp; Scans</span>
             <span class="hero-glass-title">Samaru Kataf, Zangon Kataf</span>
             <span class="hero-glass-sub">Daki Medical &amp; Diagnostic Center</span>
           </button>
@@ -130,13 +126,13 @@
             <img src="assets/maternity-care.jpg" alt="Obstetrician reviewing an antenatal ultrasound with an expectant mother">
           </div>
           <div class="showcase-body">
-            <span class="eyebrow">HIGH COST · KADUNA</span>
-            <h3>Maternity, antenatal &amp; specialist hospital care</h3>
+            <span class="eyebrow">FAMILY CARE &amp; MATERNITY</span>
+            <h3>Maternity, antenatal &amp; specialist family care</h3>
             <p>
-              Dedicated obstetricians, modern delivery suites, safe caesarean capability, and 24/7 inpatient emergency wards at No. 54 Boumediene Road, Narayi High Cost.
+              Compassionate obstetricians, modern delivery suites, specialist consultations, and 24/7 emergency care dedicated to restoring family health across Kaduna State.
             </p>
             <button type="button" class="showcase-link" data-jump-branch="highcost">
-              View High Cost branch &amp; directions →
+              Find your nearest branch &amp; directions →
             </button>
           </div>
         </article>
@@ -146,13 +142,13 @@
             <img src="assets/diagnostics-lab.jpg" alt="Medical laboratory scientist operating modern diagnostic equipment">
           </div>
           <div class="showcase-body">
-            <span class="eyebrow">MANCHOK &amp; SAMARU KATAF</span>
-            <h3>Precision diagnostics right in your community</h3>
+            <span class="eyebrow">MEDICAL DIAGNOSTICS</span>
+            <h3>Precision laboratory &amp; imaging diagnostics</h3>
             <p>
-              Comprehensive blood chemistry, microbiology, digital obstetric ultrasound, ECG, and KADCHMA-accredited primary care — without travelling hours to central Kaduna.
+              Comprehensive blood chemistry, microbiology, digital obstetric ultrasound, ECG, and accredited primary care accessible across our Kaduna network.
             </p>
             <button type="button" class="showcase-link" data-jump-branch="manchok">
-              Explore Manchok &amp; Samaru Kataf centers →
+              View all locations on the map →
             </button>
           </div>
         </article>
@@ -303,28 +299,6 @@
       </div>
     </section>
 
-    <!-- 4. Clinical & Diagnostic Services (Unified Panel) -->
-    <section class="section wrap-grid" id="services">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">CLINICAL DEPARTMENTS</div>
-          <h2 class="section-title">Care tailored to each facility</h2>
-          <p class="section-sub">Filter services by branch or select any department to book directly.</p>
-        </div>
-
-        <div class="seg" id="service-filter-seg" role="tablist" aria-label="Filter services by location">
-          <button type="button" data-filter="all" class="active">All Locations</button>
-          <button type="button" data-filter="highcost">High Cost</button>
-          <button type="button" data-filter="manchok">Manchok</button>
-          <button type="button" data-filter="samaru">Samaru Kataf</button>
-        </div>
-      </div>
-
-      <div class="panel" id="services-list">
-        <!-- Populated by app.js -->
-      </div>
-    </section>
-
     <!-- 5. Interactive Appointment Booking Calendar -->
     <section class="section wrap-grid" id="booking">
       <div class="section-head">
@@ -396,19 +370,6 @@
                 <label class="field-label" for="book-phone">Phone Number (Nigeria)</label>
                 <input id="book-phone" type="tel" class="input tnum" placeholder="e.g. 0803 000 0000" autocomplete="tel" required>
                 <div class="field-error" id="err-phone" aria-live="polite"></div>
-              </div>
-
-              <div>
-                <label class="field-label" for="book-hmo">Payment / HMO Plan</label>
-                <select id="book-hmo" class="input">
-                  <option value="Self-Pay">Self-Pay (Out-of-Pocket)</option>
-                  <option value="KADCHMA">KADCHMA (Kaduna State Contributory Health)</option>
-                  <option value="Hygeia HMO">Hygeia HMO</option>
-                  <option value="Reliance HMO">Reliance HMO</option>
-                  <option value="Bastion HMO">Bastion HMO</option>
-                  <option value="Zenor Healthcare">Zenor Healthcare</option>
-                  <option value="Ashmed Integrated Services">Ashmed Integrated Services</option>
-                </select>
               </div>
 
               <div class="booking-summary-bar tnum" id="booking-live-summary">
@@ -554,7 +515,7 @@
         <div style="display:flex; align-items:center; gap:11px;">
           <img src="assets/family-care-logo.jpg" alt="Family Care logo" style="width:36px; height:36px; object-fit:contain; border-radius:9px; background:#fff; padding:2px; border:1px solid var(--hairline);">
           <div>
-            <div class="eyebrow" style="color:var(--brand-magenta);">PATIENT PORTAL</div>
+            <div class="eyebrow" style="color:var(--brand-magenta);">LOGIN / SIGN UP</div>
             <h2 id="portal-title" style="margin-top:2px; font-size:20px; font-weight:700; letter-spacing:-0.02em;">
               Your Family Care Account
             </h2>

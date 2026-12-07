@@ -1244,6 +1244,30 @@
     if (e.key === 'Escape' && portalScrim?.classList.contains('open')) closePortal();
   });
 
+  // Mobile Side Drawer Navigation
+  const drawerScrim = document.getElementById('drawer-scrim');
+  const openDrawerBtn = document.getElementById('open-drawer-btn');
+  const closeDrawerBtn = document.getElementById('close-drawer-btn');
+
+  function openDrawer() {
+    if (!drawerScrim) return;
+    drawerScrim.classList.add('open');
+    drawerScrim.setAttribute('aria-hidden', 'false');
+    openDrawerBtn?.setAttribute('aria-expanded', 'true');
+  }
+  function closeDrawer() {
+    if (!drawerScrim) return;
+    drawerScrim.classList.remove('open');
+    drawerScrim.setAttribute('aria-hidden', 'true');
+    openDrawerBtn?.setAttribute('aria-expanded', 'false');
+  }
+
+  openDrawerBtn?.addEventListener('click', openDrawer);
+  closeDrawerBtn?.addEventListener('click', closeDrawer);
+  drawerScrim?.addEventListener('click', e => { if (e.target === drawerScrim) closeDrawer(); });
+  document.querySelectorAll('.drawer-link').forEach(link => link.addEventListener('click', closeDrawer));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawerScrim?.classList.contains('open')) closeDrawer(); });
+
   // Restore button label if already signed in
   setPortalSession(getPortalSession());
 

@@ -33,6 +33,12 @@
   <!-- 1. Sticky Liquid Glass Navigation -->
   <header class="nav glass-nav" id="site-nav">
     <div class="nav-inner">
+      <button type="button" class="mobile-menu-btn" id="open-drawer-btn" aria-label="Open navigation menu" aria-controls="mobile-drawer" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
       <a href="#top" class="brand" aria-label="Family Care Specialist Hospital & Maternity Home">
         <span class="brand-mark">
           <img src="assets/family-care-logo.jpg" alt="Family Care Specialist Hospital & Maternity logo">
@@ -538,6 +544,28 @@
         <!-- Rendered dynamically by app.js -->
       </div>
     </div>
+  </div>
+
+  <!-- Mobile Side Navigation Drawer (Revealed on click on mobile) -->
+  <div class="drawer-scrim" id="drawer-scrim" aria-hidden="true">
+    <aside class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="drawer-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/family-care-logo.jpg" alt="Family Care logo" style="width:36px; height:36px; object-fit:contain; border-radius:9px; background:#fff; padding:2px; border:1px solid var(--hairline);">
+          <strong style="font-size:14.5px; color:var(--accent);">Family Care</strong>
+        </div>
+        <button type="button" class="sheet-close" id="close-drawer-btn" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile Navigation">
+        <a class="drawer-link" href="#care">Care &amp; Facilities</a>
+        <a class="drawer-link" href="#directions">Locations &amp; Map</a>
+        <a class="drawer-link" href="#booking">Book Visit</a>
+      </nav>
+    </aside>
   </div>
 
 </body>

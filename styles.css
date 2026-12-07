@@ -1357,6 +1357,66 @@ textarea:focus-visible {
   -webkit-backdrop-filter: blur(22px) saturate(180%);
 }
 
+.sheet--portal {
+  max-width: 580px;
+}
+
+.portal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(0,0,0,0.05);
+  border-radius: var(--r-pill);
+  padding: 3px;
+  gap: 3px;
+}
+
+.portal-tabs button {
+  border: none;
+  background: transparent;
+  min-height: 36px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+
+.portal-tabs button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.portal-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.portal-card {
+  padding: 13px 15px;
+  border-radius: var(--r-sheet);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.portal-privacy {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.55;
+  padding: 10px 12px;
+  border-radius: var(--r-thumb);
+  background: rgba(0,28,142,0.05);
+  border: 1px solid rgba(0,28,142,0.12);
+}
+
+@media (max-width: 560px) {
+  .portal-grid-2 { grid-template-columns: 1fr; }
+}
+
 .sheet-head {
   padding: 20px 22px 16px;
   display: flex;

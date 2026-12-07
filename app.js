@@ -707,6 +707,9 @@
 
     document.getElementById('booking-form-container').style.display = 'none';
     document.getElementById('booking-confirm').classList.add('visible');
+
+    // Save appointment to Patient Portal history if signed in (or matched by phone)
+    savePortalAppointment(lastBooking);
   });
 
   document.getElementById('book-another-btn')?.addEventListener('click', () => {
@@ -784,6 +787,320 @@
       closeEmergency();
     }
   });
+
+  // ── 9. Privacy-First Patient Portal (Pre-Registration + Phone/Email Sign-In) ──
+  const PORTAL_ACCOUNTS_KEY = 'fc_patient_portal_accounts_v1';
+  const PORTAL_SESSION_KEY = 'fc_patient_portal_session_v1';
+  const portalScrim = document.getElementById('portal-scrim');
+  const portalBody = document.getElementById('portal-body');
+  const openPortalBtn = document.getElementById('open-portal-btn');
+  const closePortalBtn = document.getElementById('close-portal-btn');
+  let portalAuthTab = 'signin'; // 'signin' | 'register'
+
+  function loadPortalAccounts() {
+    try { return JSON.parse(localStorage.getItem(PORTAL_ACCOUNTS_KEY) || '[]'); } catch (_) { return []; }
+  }
+  function savePortalAccounts(list) {
+    try { localStorage.setItem(PORTAL_ACCOUNTS_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+  function getPortalSession() {
+    try { return JSON.parse(sessionStorage.getItem(PORTAL_SESSION_KEY) || 'null'); } catch (_) { return null; }
+  }
+  function setPortalSession(acc) {
+    try {
+      if (acc) sessionStorage.setItem(PORTAL_SESSION_KEY, JSON.stringify(acc));
+      else sessionStorage.removeItem(PORTAL_SESSION_KEY);
+    } catch (_) {}
+    if (openPortalBtn) {
+      openPortalBtn.textContent = acc ? `My Account (${acc.name.split(' ')[0]})` : 'Patient Portal';
+    }
+  }
+
+  function savePortalAppointment(booking) {
+    const accounts = loadPortalAccounts();
+    const sess = getPortalSession();
+    const cleanPhone = (booking.phone || '').replace(/\D/g, '');
+    const target = accounts.find(a =>
+      (sess && a.id === sess.id) || (cleanPhone && (a.phone || '').replace(/\D/g, '') === cleanPhone)
+    );
+    if (!target) return;
+    target.appointments = target.appointments || [];
+    target.appointments.unshift({
+      ref: booking.ref,
+      branchName: booking.branch.shortName,
+      branchLat: booking.branch.lat,
+      branchLng: booking.branch.lng,
+      service: booking.service,
+      date: formatDateNice(booking.date),
+      slot: booking.slot,
+      hmo: booking.hmo
+    });
+    savePortalAccounts(accounts);
+    if (sess && sess.id === target.id) setPortalSession(target);
+  }
+
+  function calcAgeYears(dobStr) {
+    if (!dobStr) return '';
+    const dob = new Date(dobStr + 'T00:00:00');
+    if (isNaN(dob.getTime())) return '';
+    const now = new Date();
+    let y = now.getFullYear() - dob.getFullYear();
+    const m = now.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) y--;
+    return y >= 0 ? `${y} yrs` : '';
+  }
+
+  function renderPortal() {
+    if (!portalBody) return;
+    const sess = getPortalSession();
+
+    // Signed-In Patient View (Strictly patient-safe info — ZERO confidential medical records!)
+    if (sess) {
+      const accounts = loadPortalAccounts();
+      const fresh = accounts.find(a => a.id === sess.id) || sess;
+      const b = BRANCHES[fresh.branchId] || BRANCHES.highcost;
+      const appts = fresh.appointments || [];
+
+      portalBody.innerHTML = `
+        <div class="portal-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:16px; color:var(--text);">${fresh.name}</strong>
+              <div style="font-size:12.5px; color:var(--text-2);" class="tnum">${fresh.phone}${fresh.email ? ` · ${fresh.email}` : ''}</div>
+            </div>
+            <span class="tag ${fresh.finalized ? 'tag--live' : 'tag--magenta'}">${fresh.finalized ? 'Verified Patient' : 'Pending Hospital Finalization'}</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; font-size:12.5px; color:var(--text-2);" class="tnum">
+            <span class="tag tag--accent">Ref: ${fresh.id}</span>
+            <span class="tag">Branch: ${b.shortName}</span>
+            <span class="tag">Plan: ${fresh.hmo}</span>
+          </div>
+          ${!fresh.finalized ? `
+            <p style="font-size:12.5px; color:var(--text-2); margin-top:4px; line-height:1.5;">
+              Present your pre-registration reference (<strong class="tnum">${fresh.id}</strong>) at the Front Desk on your next visit to finalize your official hospital Patient ID.
+            </p>
+          ` : ''}
+        </div>
+
+        <div class="portal-card">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <strong style="font-size:14px;">Upcoming Appointments</strong>
+            <button type="button" class="btn btn-primary btn-sm" id="portal-book-now">Book Visit</button>
+          </div>
+          ${appts.length ? appts.slice(0, 4).map(a => `
+            <div style="padding-top:8px; margin-top:4px; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px;">
+              <div>
+                <strong>${a.service}</strong> · ${a.branchName}
+                <div style="font-size:12px; color:var(--text-2);" class="tnum">${a.date} at ${a.slot} · Ref ${a.ref}</div>
+              </div>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${a.branchLat},${a.branchLng}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">Directions</a>
+            </div>
+          `).join('') : '<div style="font-size:13px; color:var(--text-3);">No upcoming appointments scheduled yet.</div>'}
+        </div>
+
+        <div class="portal-card">
+          <strong style="font-size:14px;">Home Branch &amp; Quick Contact</strong>
+          <div style="font-size:13px; color:var(--text-2);">${b.name} — ${b.address}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">Branch Directions</a>
+            <a href="tel:${b.phoneRaw}" class="btn btn-subtle btn-sm tnum">Call ${b.phone}</a>
+            <button type="button" class="btn btn-subtle btn-sm" id="portal-signout-btn" style="margin-left:auto;">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="portal-privacy">
+          <strong>Medical Confidentiality Notice:</strong> To protect your privacy and clinical safety, detailed medical records, clinical notes, diagnoses, and laboratory reports are never exposed on the public website. Your doctor reviews all clinical records with you privately during your visit.
+        </div>
+      `;
+
+      document.getElementById('portal-book-now')?.addEventListener('click', () => {
+        closePortal();
+        selectBranch(fresh.branchId, { fly: false });
+        if (nameInput) nameInput.value = fresh.name;
+        if (phoneInput) phoneInput.value = fresh.phone;
+        const hmoSel = document.getElementById('book-hmo');
+        if (hmoSel && fresh.hmo) hmoSel.value = fresh.hmo;
+        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.getElementById('portal-signout-btn')?.addEventListener('click', () => {
+        setPortalSession(null);
+        renderPortal();
+      });
+      return;
+    }
+
+    // Signed-Out View: Sign In (Phone or Email) / New Patient Pre-Registration
+    portalBody.innerHTML = `
+      <div class="portal-tabs" role="tablist">
+        <button type="button" data-ptab="signin" class="${portalAuthTab === 'signin' ? 'active' : ''}">Returning Patient Sign In</button>
+        <button type="button" data-ptab="register" class="${portalAuthTab === 'register' ? 'active' : ''}">New Patient Account</button>
+      </div>
+
+      ${portalAuthTab === 'signin' ? `
+        <form id="portal-signin-form" class="form-stack">
+          <div>
+            <label class="field-label" for="ps-identifier">Phone Number or Email Address</label>
+            <input id="ps-identifier" class="input" required placeholder="e.g. 0803 000 0000 or name@email.com">
+          </div>
+          <div>
+            <label class="field-label" for="ps-pin">Portal PIN</label>
+            <input id="ps-pin" type="password" class="input tnum" required placeholder="Enter your 4–6 digit PIN">
+          </div>
+          <div class="field-error" id="ps-err" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Patient Portal →</button>
+        </form>
+        <div class="portal-privacy">
+          <strong>Privacy-First Portal:</strong> View your upcoming appointments, home branch directions, HMO status, and pre-registration ID. Sensitive medical records remain strictly confidential inside the hospital EMR.
+        </div>
+      ` : `
+        <form id="portal-register-form" class="form-stack">
+          <div class="portal-grid-2">
+            <div>
+              <label class="field-label" for="pr-name">Full Name</label>
+              <input id="pr-name" class="input" required placeholder="Full legal name">
+            </div>
+            <div>
+              <label class="field-label" for="pr-dob">Date of Birth</label>
+              <input id="pr-dob" type="date" class="input tnum" required>
+            </div>
+          </div>
+          <div class="portal-grid-2">
+            <div>
+              <label class="field-label" for="pr-phone">Phone Number</label>
+              <input id="pr-phone" type="tel" class="input tnum" required placeholder="0803 000 0000">
+            </div>
+            <div>
+              <label class="field-label" for="pr-email">Email Address</label>
+              <input id="pr-email" type="email" class="input" required placeholder="name@email.com">
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="pr-address">Residential Address</label>
+            <input id="pr-address" class="input" required placeholder="House No., Street, Area, Kaduna">
+          </div>
+          <div class="portal-grid-2">
+            <div>
+              <label class="field-label" for="pr-branch">Preferred Branch</label>
+              <select id="pr-branch" class="input">
+                <option value="highcost">Narayi High Cost, Kaduna</option>
+                <option value="manchok">Manchok Diagnostic Center</option>
+                <option value="samaru">Samaru Kataf Diagnostic Center</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="pr-hmo">Payment / HMO Plan</label>
+              <select id="pr-hmo" class="input">
+                <option value="Self-Pay">Self-Pay</option>
+                <option value="KADCHMA">KADCHMA</option>
+                <option value="Hygeia HMO">Hygeia HMO</option>
+                <option value="Reliance HMO">Reliance HMO</option>
+                <option value="Bastion HMO">Bastion HMO</option>
+                <option value="Zenor Healthcare">Zenor Healthcare</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="field-label" for="pr-pin">Create Portal PIN (4–6 digits)</label>
+            <input id="pr-pin" type="password" minlength="4" maxlength="6" class="input tnum" required placeholder="e.g. 4820">
+          </div>
+          <div class="field-error" id="pr-err" aria-live="polite"></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Pre-Registered Account →</button>
+        </form>
+        <div class="portal-privacy">
+          New online accounts start as <strong>Pending Hospital Finalization</strong> and are verified at the Front Desk on your first hospital visit.
+        </div>
+      `}
+    `;
+
+    portalBody.querySelectorAll('[data-ptab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        portalAuthTab = btn.dataset.ptab;
+        renderPortal();
+      });
+    });
+
+    document.getElementById('portal-signin-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const rawId = document.getElementById('ps-identifier').value.trim().toLowerCase();
+      const cleanDigits = rawId.replace(/\D/g, '');
+      const pin = document.getElementById('ps-pin').value.trim();
+      const accounts = loadPortalAccounts();
+      const match = accounts.find(a => {
+        const phoneMatch = cleanDigits.length >= 7 && (a.phone || '').replace(/\D/g, '') === cleanDigits;
+        const emailMatch = a.email && a.email.toLowerCase() === rawId;
+        return (phoneMatch || emailMatch) && a.pin === pin;
+      });
+      if (!match) {
+        document.getElementById('ps-err').textContent = 'Account not found or PIN incorrect. New patients can create an account in the next tab.';
+        return;
+      }
+      setPortalSession(match);
+      renderPortal();
+    });
+
+    document.getElementById('portal-register-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('pr-name').value.trim();
+      const dob = document.getElementById('pr-dob').value;
+      const phone = document.getElementById('pr-phone').value.trim();
+      const email = document.getElementById('pr-email').value.trim();
+      const address = document.getElementById('pr-address').value.trim();
+      const branchId = document.getElementById('pr-branch').value;
+      const hmo = document.getElementById('pr-hmo').value;
+      const pin = document.getElementById('pr-pin').value.trim();
+
+      const accounts = loadPortalAccounts();
+      const cleanPhone = phone.replace(/\D/g, '');
+      if (accounts.some(a => (a.phone || '').replace(/\D/g, '') === cleanPhone || (a.email && a.email.toLowerCase() === email.toLowerCase()))) {
+        document.getElementById('pr-err').textContent = 'An account with this phone number or email already exists. Please sign in.';
+        return;
+      }
+
+      const acc = {
+        id: `DK-PRE-${String(1000 + Math.floor(Math.random() * 9000))}`,
+        name,
+        dob,
+        ageLabel: calcAgeYears(dob),
+        phone,
+        email,
+        address,
+        branchId,
+        hmo,
+        pin,
+        finalized: false,
+        appointments: []
+      };
+      accounts.unshift(acc);
+      savePortalAccounts(accounts);
+      setPortalSession(acc);
+      renderPortal();
+    });
+  }
+
+  function openPortal() {
+    if (!portalScrim) return;
+    renderPortal();
+    portalScrim.classList.add('open');
+    portalScrim.setAttribute('aria-hidden', 'false');
+    closePortalBtn?.focus();
+  }
+
+  function closePortal() {
+    if (!portalScrim) return;
+    portalScrim.classList.remove('open');
+    portalScrim.setAttribute('aria-hidden', 'true');
+  }
+
+  openPortalBtn?.addEventListener('click', openPortal);
+  closePortalBtn?.addEventListener('click', closePortal);
+  portalScrim?.addEventListener('click', e => { if (e.target === portalScrim) closePortal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && portalScrim?.classList.contains('open')) closePortal();
+  });
+
+  // Restore button label if already signed in
+  setPortalSession(getPortalSession());
 
   // ── Boot ──
   populateBookingServices(activeBranchId);
